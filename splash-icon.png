@@ -1,0 +1,57 @@
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
+const ConfirmationScreen = ({ route, navigation }) => {
+  const { formData, total, cart } = route.params || {};
+
+  return (
+    <ScrollView style={styles.container}>
+      <View style={styles.success}>
+        <Ionicons name="checkmark-circle" size={80} color="#00FF00" />
+        <Text style={styles.successTitle}>Pedido Confirmado!</Text>
+        <Text style={styles.successSub}>Obrigado por comprar na KaBum!</Text>
+      </View>
+
+      <View style={styles.details}>
+        <Text style={styles.sectionTitle}>Dados da Entrega</Text>
+        {formData && (
+          <>
+            <Text style={styles.info}>Nome: {formData.nome}</Text>
+            <Text style={styles.info}>Endereço: {formData.endereco}</Text>
+            <Text style={styles.info}>CEP: {formData.cep}</Text>
+            {formData.telefone && <Text style={styles.info}>Telefone: {formData.telefone}</Text>}
+          </>
+        )}
+
+        <Text style={styles.sectionTitle}>Resumo do Pedido</Text>
+        {cart && cart.map(item => (
+          <Text key={item.id} style={styles.info}>
+            • {item.name} (x{item.quantity}) - R$ {(item.price * item.quantity).toFixed(2)}
+          </Text>
+        ))}
+
+        <Text style={styles.total}>Total Pago: R$ {total ? total.toFixed(2) : '0.00'}</Text>
+      </View>
+
+      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Main')}>
+        <Text style={styles.buttonText}>VOLTAR PARA INÍCIO</Text>
+      </TouchableOpacity>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#121212', padding: 20 },
+  success: { alignItems: 'center', marginVertical: 30 },
+  successTitle: { color: '#00FF00', fontSize: 28, fontWeight: 'bold', marginTop: 10 },
+  successSub: { color: '#aaa', fontSize: 16 },
+  details: { backgroundColor: '#1e1e1e', padding: 20, borderRadius: 12 },
+  sectionTitle: { color: '#E30613', fontSize: 18, fontWeight: 'bold', marginTop: 20, marginBottom: 10 },
+  info: { color: '#ddd', fontSize: 16, marginVertical: 4 },
+  total: { color: '#E30613', fontSize: 22, fontWeight: 'bold', marginTop: 20, textAlign: 'center' },
+  button: { backgroundColor: '#E30613', padding: 18, borderRadius: 12, alignItems: 'center', marginTop: 30 },
+  buttonText: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
+});
+
+export default ConfirmationScreen;

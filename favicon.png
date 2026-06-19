@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "name": "Console Sony PlayStation 5, SSD 825GB, Controle Sem Fio DualSense + 2 Jogos Digitais, Edição Digital",
+    "price": 3899.07,
+    "oldPrice": 4599.90,
+    "image": "../assets/PS5.webp",
+    "category": "Console",
+    "rating": 4.5,
+    "inStock": true
+  },
+  {
+    "id": 2,
+    "name": "Placa de Vídeo ASRock Intel Arc B580 Challenger 12G OC, 12GB, GDDR6, 2740MHz - 90-GA5LZZ-00UANF",
+    "price": 2544.33,
+    "oldPrice": 1929.90,
+    "image": "../assets/PV1.webp",
+    "category": "Placa de Vídeo",
+    "rating": 5,
+    "inStock": true
+  },
+  {
+    "id": 3,
+    "name": "Processador AMD Ryzen 5 5600GT, 3.6 GHz, (4.6GHz Max Turbo), Cache 4MB, 6 Núcleos, 12 Threads, AM4 - 100-100001488BOX",
+    "price": 877.00,
+    "oldPrice": 1294.09,
+    "image": "./assets/RYZEN5.webp",
+    "category": "Processador",
+    "rating": 4.7,
+    "inStock": false
+  },
+  {
+    "id": 4,
+    "name": "Monitor Gamer Curvo ASRock Phantom 27, FHD, 280Hz, 1ms, VA, FreeSync Premium, DisplayPort e HDMI, Preto - PG27FRS1A",
+    "price": 1129.99,
+    "oldPrice": 1555.54,
+    "image": "./assets/MONITOR.webp",
+    "category": "Monitor",
+    "rating": 4,
+    "inStock": false
+  },
+  {
+    "id": 5,
+    "name": "Memória RAM Kingston Fury Beast Expo, 32GB (2X16GB), 6000MT/s, DDR5, DIMM, CL30, Preto - KF560C30BBEK2-32",
+    "price": 3699.99,
+    "oldPrice": 4705.07,
+    "image": "./assets/RAM.webp",
+    "category": "Memória RAM",
+    "rating": 4.5,
+    "inStock": true
+  },
+  {
+    "id": 6,
+    "name": "Gabinete Gamer Sneaker X Red Cooler Master - C/fonte, Cooler, Arb Controler, Fan",
+    "price": 4200.45,
+    "oldPrice": 5590.90,
+    "image": "./assets/GABINETE.webp",
+    "category": "Gabinete",
+    "rating": 3.8,
+    "inStock": true
+  },
+  {
+    "id": 7,
+    "name": "Mouse Gamer Letron Sonic 3600dpi Rbg Azul",
+    "price": 150.50,
+    "oldPrice": 199.90,
+    "image": "./assets/MOUSESONIC.webp",
+    "category": "Periférico",
+    "rating": 4.8,
+    "inStock": false
+  },
+  {
+    "id": 8,
+    "name": "Gabinete Gamer Rise Mode Galaxy Glass Standard V2, Mid Tower, ATX, Lateral e Frontal em Vidro Temperado, Com 10 Ventoinhas, Preto - RM-GA-GGSB2-ARGB",
+    "price": 469.99,
+    "oldPrice": 500.00,
+    "image": "./assets/GABINETE2.webp",
+    "category": "Gabinete",
+    "rating": 4.2,
+    "inStock": true 
+  },
+  {
+    "id": 9,
+    "name": "Headset Gamer Razer Kraken Gengar Edição Limitada, Chroma RGB, Surround 7.1, Drivers De 40mm.",
+    "price": 1603.72,
+    "oldPrice": 2999.90,
+    "image": "./assets/HEADSET.webp",
+    "category": "Periférico",
+    "rating": 4.5,
+    "inStock": true
+  },
+  {
+    "id": 10,
+    "name": "Console Playstation 5 Sony, (com Leitor) Bundle Marvel's Spider-man 2, SSD 825GB, Controle sem fio DualSense, Edição Limitada",
+    "price": 6769.88,
+    "oldPrice": 7500.90,
+    "image": "./assets/PS5SM2.webp",
+    "category": "Console",
+    "rating": 5,
+    "inStock": false
+  },
+  {
+    "id": 11,
+    "name": "Jogo LEGO Batman O Legado do Cavaleiro das Trevas Edição Deluxe, PS5 - WB000029PS5",
+    "price": 67.69,
+    "oldPrice": 350.00,
+    "image": "./assets/LEGOBATMAN.webp",
+    "category": "Jogos",
+    "rating": 5,
+    "inStock": true
+  },
+  {
+    "id": 12,
+    "name": "Memória RAM Kingston Fury Beast, RGB, 128GB (4x32GB), 3600MHz, DDR4, CL17, Preto - KF436C18BB2AK4/128",
+    "price": 8509.90,
+    "oldPrice": 12352.02,
+    "image": "./assets/RAM2.webp",
+    "category": "Memória RAM",
+    "rating": 4.5,
+    "inStock": true
+  },
+  {
+    "id": 13,
+    "name": "Monitor Gamer MSI MAG 27', Full HD, 200Hz, 0.5ms, Rapid IPS, Adaptive-Sync, HDR Ready, Preto - MAG 274F",
+    "price": 849.99,
+    "oldPrice": 1111.00,
+    "image": "./assets/MONITOR2.webp",
+    "category": "Monitor",
+    "rating": 4.4,
+    "inStock": true
+  },
+  {
+    "id": 14,
+    "name": "Placa de Vídeo Palit RTX 5060 Ti DUAL OC NVIDIA GeForce, 8GB GDDR7, 128bit, FP4 e DLSS 4, Ray Tracing - NE7506TT19P1-GB2062D",
+    "price": 2689.99,
+    "oldPrice": 3999.99,
+    "image": "./assets/PV2.webp",
+    "category": "Placa de Vídeo",
+    "rating": 4.5,
+    "inStock": true
+  },
+  {
+    "id": 15,
+    "name": "Processador Intel Core Ultra 9 Desktop Processor 285 - BX80768285",
+    "price": 2899.99,
+    "oldPrice": 5247.05,
+    "image": "./assets/INTEL.webp",
+    "category": "Processador",
+    "rating": 5,
+    "inStock": true
+  },
+  {
+    "id": 16,
+    "name": "Jogo Sonic x Shadow Generations, Nintendo Switch 2 - SG000089NSW",
+    "price": 207.90,
+    "oldPrice": 249.99,
+    "image": "./assets/SONICSWITCH2.webp",
+    "category": "Jogos",
+    "rating": 4.1,
+    "inStock": false
+  }
+]

@@ -1,0 +1,179 @@
+import React, { useContext } from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+import { CartContext } from '../context/CartContext';
+import { Ionicons } from '@expo/vector-icons';
+
+const CartScreen = ({ navigation }) => {
+  const { cart, removeFromCart, updateQuantity } = useContext(CartContext);
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  const handleFinishPurchase = () => {
+    if (cart.length === 0) return;
+    navigation.navigate('Checkout');
+  };
+
+  return (
+    <View style={styles.container}>
+      {cart.length === 0 ? (
+        <View style={styles.emptyContainer}>
+          <Ionicons name="cart-outline" size={80} color="#444" />
+          <Text style={styles.emptyText}>Seu carrinho está vazio</Text>
+          <Text style={styles.emptySub}>
+            Adicione produtos incríveis da KaBum!
+          </Text>
+
+          <TouchableOpacity
+            style={styles.shopButton}
+            onPress={() => navigation.navigate('Home')}>
+            <Text style={styles.shopButtonText}>IR PARA LOJA</Text>
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <>
+          <FlatList
+            data={cart}
+            keyExtractor={(item) => item.id.toString()}
+            renderItem={({ item }) => (
+              <View style={styles.cartItem}>
+                <View style={styles.itemInfo}>
+                  <Text style={styles.itemName} numberOfLines={2}>
+                    {item.name}
+                  </Text>
+                  <Text style={styles.itemPriceSingle}>
+                    R$ {item.price.toFixed(2)} cada
+                  </Text>
+                </View>
+
+                <View style={styles.quantityContainer}>
+                  <TouchableOpacity
+                    style={styles.quantityBtn}
+                    onPress={() => updateQuantity(item.id, item.quantity - 1)}>
+                    <Text style={styles.quantityButton}>-</Text>
+                  </TouchableOpacity>
+                  <Text style={styles.quantity}>{item.quantity}</Text>
+                  <TouchableOpacity
+                    style={styles.quantityBtn}
+                    onPress={() => updateQuantity(item.id, item.quantity + 1)}>
+                    <Text style={styles.quantityButton}>+</Text>
+                  </TouchableOpacity>
+                </View>
+
+                <Text style={styles.itemPrice}>
+                  R$ {(item.price * item.quantity).toFixed(2)}
+                </Text>
+
+                <TouchableOpacity
+                  style={styles.removeButton}
+                  onPress={() => removeFromCart(item.id)}>
+                  <Ionicons name="trash-outline" size={24} color="#E30613" />
+                </TouchableOpacity>
+              </View>
+            )}
+            contentContainerStyle={styles.listContent}
+          />
+
+          <View style={styles.totalContainer}>
+            <View style={styles.totalRow}>
+              <Text style={styles.totalText}>Total</Text>
+              <Text style={styles.totalValue}>R$ {total.toFixed(2)}</Text>
+            </View>
+
+            <TouchableOpacity
+              style={styles.finishButton}
+              onPress={handleFinishPurchase}>
+              <Text style={styles.finishButtonText}>FINALIZAR COMPRA</Text>
+            </TouchableOpacity>
+          </View>
+        </>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#121212' },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  emptyText: { color: '#fff', fontSize: 20, marginTop: 20 },
+  emptySub: { color: '#888', marginTop: 8, textAlign: 'center' },
+  shopButton: {
+    backgroundColor: '#E30613',
+    padding: 15,
+    borderRadius: 12,
+    marginTop: 30,
+    paddingHorizontal: 40,
+  },
+  shopButtonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  listContent: { padding: 12 },
+  cartItem: {
+    backgroundColor: '#1e1e1e',
+    marginBottom: 12,
+    padding: 16,
+    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  itemInfo: { flex: 1 },
+  itemName: { color: '#fff', fontSize: 15, marginBottom: 4 },
+  itemPriceSingle: { color: '#888', fontSize: 13 },
+  quantityContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 12,
+    backgroundColor: '#2a2a2a',
+    borderRadius: 8,
+    paddingVertical: 4,
+  },
+  quantityBtn: { paddingHorizontal: 10 },
+  quantityButton: {
+    color: '#E30613',
+    fontSize: 24,
+    fontWeight: 'bold',
+    width: 24,
+    textAlign: 'center',
+  },
+  quantity: { color: '#fff', fontSize: 18, marginHorizontal: 12, fontWeight: '600' },
+  itemPrice: {
+    color: '#E30613',
+    fontWeight: 'bold',
+    fontSize: 16,
+    marginRight: 12,
+    width: 90,
+    textAlign: 'right',
+  },
+  removeButton: { padding: 8 },
+  totalContainer: {
+    backgroundColor: '#1e1e1e',
+    padding: 20,
+    borderTopWidth: 1,
+    borderTopColor: '#333',
+  },
+  totalRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  totalText: { color: '#aaa', fontSize: 18 },
+  totalValue: { color: '#fff', fontSize: 26, fontWeight: 'bold' },
+  finishButton: {
+    backgroundColor: '#E30613',
+    padding: 18,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  finishButtonText: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
+});
+
+export default CartScreen;
